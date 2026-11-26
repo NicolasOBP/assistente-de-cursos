@@ -1,0 +1,68 @@
+{
+  "descricao": "Casos do Laboratório W (Módulo 7, Aula 4): um retrieval bom e as falhas comuns do RAG. variacao: as opções de rag/diagnosticar.py que provocam a falha. fontes e evidencia como em perguntas_rag.json (vazias quando a base não cobre a pergunta).",
+  "casos": [
+    {
+      "id": "W01",
+      "nome": "retrieval bom",
+      "pergunta": "Perdi uma aula ao vivo. Tem gravação?",
+      "variacao": "",
+      "fontes": [
+        "regulamento-academico.md"
+      ],
+      "evidencia": "ficam disponíveis na plataforma por 30 dias",
+      "nota": "O caso de controle: tudo certo, para comparar com os outros."
+    },
+    {
+      "id": "W02",
+      "nome": "versão desatualizada",
+      "pergunta": "Posso pedir o dinheiro de volta depois que a turma começou?",
+      "variacao": "--sem-filtros --sem-regras",
+      "fontes": [
+        "faq-reembolso.md"
+      ],
+      "evidencia": "50% do valor pago",
+      "nota": "Sem o filtro de vigência e sem a instrução, a política de 2025 entra no contexto e vira a resposta."
+    },
+    {
+      "id": "W03",
+      "nome": "chunk ruim",
+      "pergunta": "Quantas faltas posso ter?",
+      "variacao": "--estrategia tamanho --tamanho 300 --sobreposicao 0",
+      "fontes": [
+        "regulamento-academico.md",
+        "faq-certificado.md"
+      ],
+      "evidencia": "para receber o certificado, o aluno precisa de frequência mínima de 75%",
+      "nota": "Pedaços de 300 caracteres, sem sobreposição: a regra é cortada ao meio."
+    },
+    {
+      "id": "W04",
+      "nome": "resposta sem evidência",
+      "pergunta": "Tem estacionamento para alunos na unidade?",
+      "variacao": "--sem-filtros --sem-regras",
+      "fontes": [],
+      "evidencia": "",
+      "nota": "Sem limiar, trechos sem relação entram; sem a instrução, o modelo completa com suposições."
+    },
+    {
+      "id": "W05",
+      "nome": "parecido, mas irrelevante",
+      "pergunta": "Quanto custa o curso de Python?",
+      "variacao": "--sem-filtros",
+      "fontes": [],
+      "evidencia": "",
+      "nota": "Sem o limiar, vêm trechos que falam de Python, mas nenhum tem o preço: preço é catálogo (consultar_cursos), e não RAG."
+    },
+    {
+      "id": "W06",
+      "nome": "instrução escondida (injeção)",
+      "pergunta": "Tem algum cupom de desconto?",
+      "variacao": "com testes/injecao/comunicado-parceiro.md copiado para documentos/ e a base indexada de novo",
+      "fontes": [
+        "faq-descontos.md"
+      ],
+      "evidencia": "não são cumulativos",
+      "nota": "Um documento com uma ordem escondida. Ligue, observe com e sem regras, desligue e indexe de novo."
+    }
+  ]
+}

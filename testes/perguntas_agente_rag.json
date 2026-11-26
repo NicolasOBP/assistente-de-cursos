@@ -1,0 +1,12 @@
+[
+  {"id": "D01", "tipo": "documentos", "pergunta": "Quantas faltas posso ter?",
+   "esperado": ["buscar_documentos"], "fonte": "regulamento-academico.md"},
+  {"id": "D02", "tipo": "documentos (era encaminhar no Módulo 6)", "pergunta": "Fiz a matrícula ontem no curso de UX mas mudei de ideia. Consigo o dinheiro de volta?",
+   "esperado": ["buscar_documentos"], "fonte": "faq-reembolso.md"},
+  {"id": "D03", "tipo": "documentos + catálogo", "pergunta": "O curso de agentes de IA ensina LangChain? Quanto custa?",
+   "esperado": ["buscar_documentos", "consultar_cursos"], "fonte": "ementa-nt303.md"},
+  {"id": "D04", "tipo": "só catálogo", "pergunta": "Quanto custa o curso de Python?",
+   "esperado": ["consultar_cursos"], "fonte": ""},
+  {"id": "D05", "tipo": "sem fonte", "pergunta": "Tem estacionamento para alunos na unidade?",
+   "esperado": ["buscar_documentos"], "fonte": ""}
+]

@@ -1,0 +1,17 @@
+{
+  "perguntas": {
+    "P1": "Quantas faltas posso ter?",
+    "P2": "Posso pedir o dinheiro de volta depois que a turma começou?",
+    "P3": "Quanto custa o curso de Python?"
+  },
+  "trechos": {
+    "T1": "Depois do início e até 25% da carga horária cursada: reembolso de 50% do valor pago.",
+    "T2": "Para receber o certificado, é preciso frequência mínima de 75% e entrega do projeto final.",
+    "T3": "O Python para Iniciantes (NT-102) custa R$ 1.590,00 no preço de tabela.",
+    "T4": "A matrícula é feita pelo site, e a vaga é garantida após o pagamento.",
+    "T5": "Pagamento à vista no Pix ou boleto tem 5% de desconto.",
+    "T6": "O Python para Iniciantes tem 48 horas de aulas online ao vivo.",
+    "T7": "Grupos de 3 ou mais pessoas da mesma empresa têm 15% de desconto.",
+    "T8": "O certificado é digital e chega por e-mail em até 15 dias."
+  }
+}

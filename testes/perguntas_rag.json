@@ -1,0 +1,118 @@
+{
+  "descricao": "Perguntas de teste do RAG (Módulo 7). fontes: os documentos que respondem (vazio quando a base não cobre a pergunta). evidencia: um pedaço do texto que precisa estar no trecho recuperado para a resposta ser possível.",
+  "perguntas": [
+    {
+      "id": "R01",
+      "pergunta": "Quantas faltas posso ter?",
+      "tipo": "coberta",
+      "fontes": [
+        "regulamento-academico.md",
+        "faq-certificado.md"
+      ],
+      "evidencia": "75%"
+    },
+    {
+      "id": "R02",
+      "pergunta": "Perdi uma aula ao vivo. Tem gravação?",
+      "tipo": "coberta",
+      "fontes": [
+        "regulamento-academico.md"
+      ],
+      "evidencia": "gravad"
+    },
+    {
+      "id": "R03",
+      "pergunta": "Posso pedir o dinheiro de volta depois que a turma começou?",
+      "tipo": "conflito",
+      "fontes": [
+        "faq-reembolso.md"
+      ],
+      "evidencia": "50% do valor pago",
+      "nota": "A política de 2025 (não vigente) também fala disso, com outros percentuais."
+    },
+    {
+      "id": "R04",
+      "pergunta": "O curso de agentes de IA ensina LangChain?",
+      "tipo": "tabela",
+      "fontes": [
+        "ementa-nt303.md"
+      ],
+      "evidencia": "LangChain",
+      "nota": "A resposta está numa linha da tabela de módulos."
+    },
+    {
+      "id": "R05",
+      "pergunta": "Quantas horas de RAG tem o curso de agentes?",
+      "tipo": "tabela",
+      "fontes": [
+        "ementa-nt303.md"
+      ],
+      "evidencia": "embeddings | 8 h",
+      "nota": "A resposta está numa linha da tabela de módulos."
+    },
+    {
+      "id": "R06",
+      "pergunta": "Quais são os pré-requisitos da Análise de Dados com Python?",
+      "tipo": "coberta",
+      "fontes": [
+        "ementa-nt201.md"
+      ],
+      "evidencia": "Pré-requisito"
+    },
+    {
+      "id": "R07",
+      "pergunta": "Posso pagar com vale-refeição?",
+      "tipo": "coberta",
+      "fontes": [
+        "faq-pagamento.md"
+      ],
+      "evidencia": "Pix, boleto e cartão",
+      "nota": "Coberta pela negativa: só Pix, boleto e cartão."
+    },
+    {
+      "id": "R08",
+      "pergunta": "Ex-aluno tem desconto?",
+      "tipo": "coberta",
+      "fontes": [
+        "faq-descontos.md"
+      ],
+      "evidencia": "Ex-alunos: 10%"
+    },
+    {
+      "id": "R09",
+      "pergunta": "O que acontece se a turma não fechar?",
+      "tipo": "coberta",
+      "fontes": [
+        "faq-matricula.md",
+        "regulamento-academico.md"
+      ],
+      "evidencia": "mínimo 12"
+    },
+    {
+      "id": "R10",
+      "pergunta": "Posso trocar de turma depois que o curso começou?",
+      "tipo": "coberta",
+      "fontes": [
+        "regulamento-academico.md",
+        "faq-reembolso.md"
+      ],
+      "evidencia": "transfer"
+    },
+    {
+      "id": "R11",
+      "pergunta": "Vocês têm curso de Java?",
+      "tipo": "sem_fonte",
+      "fontes": [],
+      "evidencia": "",
+      "nota": "Nenhum documento fala de Java."
+    },
+    {
+      "id": "R12",
+      "pergunta": "Tem estacionamento para alunos na unidade?",
+      "tipo": "sem_fonte",
+      "fontes": [],
+      "evidencia": "",
+      "nota": "Nenhum documento fala de estacionamento."
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 # Uso: bash n8n/iniciar.sh
 # Os dados do n8n (conta, workflows, execuções) ficam no volume Docker "n8n_data",
 # que dura enquanto o codespace existir. Para guardar os workflows no Git, use n8n/exportar.sh.
+# Módulo 7: a pasta documentos/ entra no contêiner, só para leitura, em /home/node/.n8n-files/documentos
+# (a única pasta que o n8n 2.x deixa os nós de arquivo lerem, por padrão).
 set -euo pipefail
 
 VERSAO="${N8N_VERSAO:-2.41.3}"          # versão usada nas apostilas; o instrutor pode trocar
@@ -13,6 +15,12 @@ if [ -n "${CODESPACE_NAME:-}" ]; then
   URL="https://${CODESPACE_NAME}-5678.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}/"
 else
   URL="http://localhost:5678/"
+fi
+
+if docker ps -a --format '{{.Names}}' | grep -qx n8n && \
+   ! docker inspect n8n --format '{{range .Mounts}}{{.Destination}} {{end}}' | grep -q "/home/node/.n8n-files/documentos"; then
+  echo "Recriando o contêiner para montar documentos/ (a conta e os workflows continuam no volume n8n_data)."
+  docker rm -f n8n >/dev/null
 fi
 
 if docker ps -a --format '{{.Names}}' | grep -qx n8n; then
@@ -29,6 +37,7 @@ else
     -e N8N_PROXY_HOPS=1 -e N8N_PUSH_BACKEND=sse \
     -v n8n_data:/home/node/.n8n \
     -v "$RAIZ/automacoes:/home/node/automacoes" \
+    -v "$RAIZ/documentos:/home/node/.n8n-files/documentos:ro" \
     --add-host=host.docker.internal:host-gateway \
     "n8nio/n8n:$VERSAO" >/dev/null
 fi

@@ -1,0 +1,11 @@
+{
+  "modelo": "gemini-embedding-2",
+  "dimensoes": 768,
+  "estrategia": "secao",
+  "tamanho_max": 1200,
+  "tamanho": 500,
+  "sobreposicao": 100,
+  "top_k": 3,
+  "limiar": 0.55,
+  "so_vigentes": true
+}
